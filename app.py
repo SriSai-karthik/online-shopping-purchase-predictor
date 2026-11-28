@@ -3,6 +3,7 @@ import streamlit as st
 import pandas as pd
 import joblib
 from pathlib import Path
+import base64
 
 
 # --------------------------------------------------
@@ -70,6 +71,23 @@ st.markdown(
        HERO SECTION
     -------------------------------------------------- */
 
+    .hero-image {
+        width: 900px;
+        max-width: 100%;
+        height: 340px;
+        overflow: hidden;
+        border-radius: 12px;
+    }
+
+    .hero-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+    }
+
+    
     .hero-title {
         color: #102a43;
         font-size: clamp(2rem, 4vw, 3rem);
@@ -107,37 +125,37 @@ st.markdown(
     .section-heading {
         display: flex;
         align-items: center;
-        gap: 0.75rem;
-        margin: 0.1rem 0 0.35rem 0;
+        gap: 1rem;
+        margin: 0.5rem 0 0.75rem 0;
     }
 
     .section-number {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 2.45rem;
-        height: 2.45rem;
+        width: 3rem;
+        height: 3rem;
         border-radius: 13px;
         background: #e2f5f2;
         color: #087f78;
-        font-weight: 850;
-        font-size: 0.95rem;
+        font-weight: 875;
+        font-size: 1.15rem;
         flex-shrink: 0;
     }
 
     .section-title {
         color: #142f45;
-        font-size: 1.35rem;
-        font-weight: 820;
+        font-size: 1.75rem;
+        font-weight: 850;
         letter-spacing: -0.025em;
         margin: 0;
     }
 
     .section-description {
         color: #6b7e8e;
-        font-size: 0.9rem;
-        line-height: 1.5;
-        margin: 0.25rem 0 1.15rem 3.2rem;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        margin: 0.5rem 0 2rem 4rem;
     }
 
 
@@ -158,54 +176,45 @@ st.markdown(
     }
 
 
-    /* --------------------------------------------------
-       INPUT FIELDS
-    -------------------------------------------------- */
 
-    div[data-testid="stNumberInput"] label,
-    div[data-testid="stSelectbox"] label,
-    div[data-testid="stSlider"] label,
-    div[data-testid="stSelectSlider"] label {
-        color: #29465b !important;
-        font-weight: 650 !important;
-    }
+/* --------------------------------------------------
+   INPUT FIELDS
+-------------------------------------------------- */
 
-    div[data-testid="stNumberInput"] input,
-    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
-        border-radius: 10px !important;
-    }
+/* Input labels */
 
+div[data-testid="stNumberInput"] label,
+div[data-testid="stSelectbox"] label,
+div[data-testid="stSlider"] label,
+div[data-testid="stSelectSlider"] label {
 
-    /* --------------------------------------------------
-       BUTTONS
-    -------------------------------------------------- */
+    color: #29465b !important;
+    font-weight: 650 !important;
+    font-size: 1rem !important;
+}
 
-    div.stButton > button,
-    div[data-testid="stFormSubmitButton"] > button {
-        background: linear-gradient(
-            100deg,
-            #087f82,
-            #13a89e
-        ) !important;
+/* Number input values */
 
-        color: #ffffff !important;
-        border: 0 !important;
-        border-radius: 12px !important;
-        min-height: 3.15rem;
-        font-weight: 800 !important;
-        letter-spacing: 0.01em;
+div[data-testid="stNumberInput"] input {
 
-        box-shadow: 0 8px 18px rgba(19, 168, 158, 0.2);
+    border-radius: 10px !important;
+    font-size: 1rem !important;
+}
 
-        transition: transform 0.15s ease,
-                    box-shadow 0.15s ease;
-    }
+/* Selectbox text */
 
-    div.stButton > button:hover,
-    div[data-testid="stFormSubmitButton"] > button:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 11px 22px rgba(19, 168, 158, 0.28);
-    }
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+
+    border-radius: 10px !important;
+    font-size: 1rem !important;
+}
+
+/* Slider displayed values */
+
+div[data-testid="stSlider"] [data-testid="stThumbValue"] {
+
+    font-size: 0.95rem !important;
+}
 
 
     /* --------------------------------------------------
@@ -327,9 +336,20 @@ if HERO_IMAGE.exists():
 
     with image_center:
 
-        st.image(
-            str(HERO_IMAGE),
-            width=900
+        image_base64 = base64.b64encode(
+            HERO_IMAGE.read_bytes()
+        ).decode("utf-8")
+
+        st.markdown(
+            f"""
+            <div class="hero-image">
+                <img
+                    src="data:image/png;base64,{image_base64}"
+                    alt="Online Shopping Purchase Predictor"
+                >
+            </div>
+            """,
+            unsafe_allow_html=True
         )
 
 else:
@@ -362,7 +382,129 @@ st.markdown(
 
 st.write("")
 
+# --------------------------------------------------
+# 5A. EXAMPLE SESSION SCENARIOS
+# --------------------------------------------------
 
+st.markdown("### 🧪 Try an Example Session")
+
+st.caption(
+    "Load a sample browsing session to explore how different "
+    "visitor behaviours affect the model's prediction."
+)
+
+scenarios = {
+
+    "low": {
+        "administrative": 0,
+        "administrative_duration_minutes": 0.0,
+        "informational": 0,
+        "informational_duration_minutes": 0.0,
+        "product_related": 2,
+        "product_related_duration_minutes": 1.0,
+        "page_values": 0.0,
+        "bounce_percentage": 65.0,
+        "exit_percentage": 70.0,
+        "special_day": 0.0,
+        "month": "Nov",
+        "visitor_type_label": "New visitor",
+        "weekend_label": "No",
+        "operating_system": 1,
+        "browser": 1,
+        "region": 1,
+        "traffic_type": 3
+    },
+
+    "typical": {
+        "administrative": 2,
+        "administrative_duration_minutes": 3.0,
+        "informational": 1,
+        "informational_duration_minutes": 1.0,
+        "product_related": 8,
+        "product_related_duration_minutes": 12.0,
+        "page_values": 0.0,
+        "bounce_percentage": 20.0,
+        "exit_percentage": 30.0,
+        "special_day": 0.2,
+        "month": "Nov",
+        "visitor_type_label": "Returning visitor",
+        "weekend_label": "No",
+        "operating_system": 2,
+        "browser": 2,
+        "region": 1,
+        "traffic_type": 2
+    },
+
+    "high": {
+        "administrative": 4,
+        "administrative_duration_minutes": 8.0,
+        "informational": 2,
+        "informational_duration_minutes": 5.0,
+        "product_related": 30,
+        "product_related_duration_minutes": 45.0,
+        "page_values": 0.0,
+        "bounce_percentage": 5.0,
+        "exit_percentage": 10.0,
+        "special_day": 0.0,
+        "month": "Dec",
+        "visitor_type_label": "Returning visitor",
+        "weekend_label": "Yes",
+        "operating_system": 2,
+        "browser": 2,
+        "region": 1,
+        "traffic_type": 2
+    }
+}
+
+scenario_col1, scenario_col2, scenario_col3 = st.columns(3)
+
+with scenario_col1:
+    low_engagement = st.button(
+        "🔵 Low Engagement",
+        use_container_width=True
+    )
+
+with scenario_col2:
+    typical_visit = st.button(
+        "🟢 Typical Visit",
+        use_container_width=True
+    )
+
+with scenario_col3:
+    high_engagement = st.button(
+        "🟠 High Engagement",
+        use_container_width=True
+    )
+
+selected_scenario = None
+
+if low_engagement:
+    selected_scenario = "low"
+
+elif typical_visit:
+    selected_scenario = "typical"
+
+elif high_engagement:
+    selected_scenario = "high"
+
+
+if selected_scenario:
+
+    st.session_state["scenario_selected"] = selected_scenario
+
+    for key, value in scenarios[selected_scenario].items():
+        st.session_state[key] = value
+
+
+active_scenario = st.session_state.get("scenario_selected")
+
+if active_scenario:
+    st.info(
+        f"**{active_scenario.title()} Engagement scenario loaded.** "
+        "You can modify the values below before predicting."
+    )
+
+    
 # --------------------------------------------------
 # 6. INPUT FORM
 # --------------------------------------------------
@@ -373,81 +515,83 @@ with st.form("purchase_prediction_form"):
     # --------------------------------------------------
     # 6A. BROWSING ACTIVITY
     # --------------------------------------------------
+    
+    st.markdown(
+        """
+        <div class="section-heading">
+            <span class="section-number">01</span>
+            <span class="section-title">Browsing Activity</span>
+        </div>
+        <div class="section-description">
+            Explore the visitor's page views and time spent browsing
+            different sections of the shopping website.
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
-    with st.container(border=True):
+    browse_col1, browse_col2, browse_col3 = st.columns(3)
 
-        st.markdown(
-            """
-            <div class="section-heading">
-                <span class="section-number">01</span>
-                <span class="section-title">
-                    Browsing Activity
-                </span>
-            </div>
+    with browse_col1:
 
-            <div class="section-description">
-                Pages viewed and time spent exploring different areas
-                of the online shopping website.
-            </div>
-            """,
-            unsafe_allow_html=True
+        administrative = st.number_input(
+            "Administrative pages visited",
+            min_value=0,
+            value=0,
+            step=1,
+            key="administrative"
         )
 
-        browse_col1, browse_col2, browse_col3 = st.columns(3)
+        administrative_duration_minutes = st.number_input(
+            "Time on administrative pages (minutes)",
+            min_value=0.0,
+            value=0.0,
+            step=0.5,
+            key="administrative_duration_minutes"
+        )
 
-        with browse_col1:
+    with browse_col2:
 
-            administrative = st.number_input(
-                "Administrative pages visited",
-                min_value=0,
-                value=0,
-                step=1
-            )
+        informational = st.number_input(
+            "Informational pages visited",
+            min_value=0,
+            value=0,
+            step=1,
+            key="informational"
+        )
 
-            administrative_duration_minutes = st.number_input(
-                "Time on administrative pages (minutes)",
-                min_value=0.0,
-                value=0.0,
-                step=0.5
-            )
+        informational_duration_minutes = st.number_input(
+            "Time on informational pages (minutes)",
+            min_value=0.0,
+            value=0.0,
+            step=0.5,
+            key="informational_duration_minutes"
+        )
 
-        with browse_col2:
+    with browse_col3:
 
-            informational = st.number_input(
-                "Informational pages visited",
-                min_value=0,
-                value=0,
-                step=1
-            )
+        product_related = st.number_input(
+            "Product pages visited",
+            min_value=0,
+            value=1,
+            step=1,
+            key="product_related"
+        )
 
-            informational_duration_minutes = st.number_input(
-                "Time on informational pages (minutes)",
-                min_value=0.0,
-                value=0.0,
-                step=0.5
-            )
-
-        with browse_col3:
-
-            product_related = st.number_input(
-                "Product pages visited",
-                min_value=0,
-                value=1,
-                step=1
-            )
-
-            product_related_duration_minutes = st.number_input(
-                "Time browsing products (minutes)",
-                min_value=0.0,
-                value=0.0,
-                step=0.5
-            )
+        product_related_duration_minutes = st.number_input(
+            "Time browsing products (minutes)",
+            min_value=0.0,
+            value=0.0,
+            step=0.5,
+            key="product_related_duration_minutes"
+        )
 
         page_values = st.number_input(
             "Page value",
             min_value=0.0,
             value=0.0,
             step=1.0,
+            key="page_values",
             help=(
                 "Page value is a dataset feature representing the average "
                 "value of pages visited before completing an e-commerce "
@@ -456,211 +600,196 @@ with st.form("purchase_prediction_form"):
         )
 
 
-    st.write("")
-
-
     # --------------------------------------------------
     # 6B. SESSION BEHAVIOR
     # --------------------------------------------------
 
-    with st.container(border=True):
+    st.markdown(
+        """
+        <div class="section-heading">
+            <span class="section-number">02</span>
+            <span class="section-title">Session Behavior</span>
+        </div>
+        <div class="section-description">
+            Understand visitor behaviour through bounce rate,
+            exit rate and proximity to special days.
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
-        st.markdown(
-            """
-            <div class="section-heading">
-                <span class="section-number">02</span>
-                <span class="section-title">
-                    Session Behavior
-                </span>
-            </div>
+    behavior_col1, behavior_col2, behavior_col3 = st.columns(3)
 
-            <div class="section-description">
-                Indicators describing how visitors interact with
-                and navigate away from the website.
-            </div>
-            """,
-            unsafe_allow_html=True
+    with behavior_col1:
+
+        bounce_percentage = st.slider(
+            "Bounce rate (%)",
+            min_value=0.0,
+            max_value=100.0,
+            value=0.0,
+            step=0.1,
+            key="bounce_percentage",
+            help=(
+                "Enter the bounce rate as a percentage. "
+                "The application converts it to the model's 0–1 scale."
+            )
         )
 
-        behavior_col1, behavior_col2, behavior_col3 = st.columns(3)
+    with behavior_col2:
 
-        with behavior_col1:
-
-            bounce_percentage = st.slider(
-                "Bounce rate (%)",
-                min_value=0.0,
-                max_value=100.0,
-                value=0.0,
-                step=0.1,
-                help=(
-                    "Enter the bounce rate as a percentage. "
-                    "The application converts it to the model's 0–1 scale."
-                )
+        exit_percentage = st.slider(
+            "Exit rate (%)",
+            min_value=0.0,
+            max_value=100.0,
+            value=0.0,
+            step=0.1,
+            key="exit_percentage",
+            help=(
+                "Enter the exit rate as a percentage. "
+                "The application converts it to the model's 0–1 scale."
             )
+        )
 
-        with behavior_col2:
+    with behavior_col3:
 
-            exit_percentage = st.slider(
-                "Exit rate (%)",
-                min_value=0.0,
-                max_value=100.0,
-                value=0.0,
-                step=0.1,
-                help=(
-                    "Enter the exit rate as a percentage. "
-                    "The application converts it to the model's 0–1 scale."
+        special_day = st.select_slider(
+            "Special-day proximity",
+            options=[0.0, 0.2, 0.4, 0.6, 0.8, 1.0],
+            value=0.0,
+            key="special_day",
+            format_func=lambda x: (
+                f"{x:.1f} - "
+                + (
+                    "Not near a special day"
+                    if x == 0
+                    else "Special day"
+                    if x == 1
+                    else "Proximity to special day"
                 )
+            ),
+            help=(
+                "Indicates how close the visit was to a special day "
+                "in the original dataset."
             )
-
-        with behavior_col3:
-
-            special_day = st.select_slider(
-                "Special-day proximity",
-                options=[0.0, 0.2, 0.4, 0.6, 0.8, 1.0],
-                value=0.0,
-                format_func=lambda x: (
-                    f"{x:.1f} - "
-                    + (
-                        "Not near a special day"
-                        if x == 0
-                        else "Special day"
-                        if x == 1
-                        else "Proximity to special day"
-                    )
-                ),
-                help=(
-                    "Indicates how close the visit was to a special day "
-                    "in the original dataset."
-                )
-            )
-
-
-    st.write("")
-
+        )
 
     # --------------------------------------------------
     # 6C. VISITOR & WEBSITE INFORMATION
     # --------------------------------------------------
 
-    with st.container(border=True):
+    st.markdown(
+        """
+        <div class="section-heading">
+            <span class="section-number">03</span>
+            <span class="section-title">Visitor & Website Information</span>
+        </div>
+        <div class="section-description">
+            Specify visitor type, visit timing and optional technical
+            details about the browsing session.
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
-        st.markdown(
-            """
-            <div class="section-heading">
-                <span class="section-number">03</span>
-                <span class="section-title">
-                    Visitor & Website Information
-                </span>
-            </div>
+    visitor_col1, visitor_col2 = st.columns(2)
 
-            <div class="section-description">
-                Visitor category, visit timing and technical
-                characteristics associated with the website session.
-            </div>
-            """,
-            unsafe_allow_html=True
+    with visitor_col1:
+
+        month = st.selectbox(
+            "Month of visit",
+            [
+                "Feb", "Mar", "May", "June", "Jul",
+                "Aug", "Sep", "Oct", "Nov", "Dec"
+            ],
+            index=1,
+            key="month"
         )
 
-        visitor_col1, visitor_col2 = st.columns(2)
+        visitor_type_label = st.selectbox(
+            "Visitor type",
+            [
+                "Returning visitor",
+                "New visitor",
+                "Other"
+            ],
+            key="visitor_type_label"
+        )
 
-        with visitor_col1:
+        visitor_mapping = {
+            "Returning visitor": "Returning_Visitor",
+            "New visitor": "New_Visitor",
+            "Other": "Other"
+        }
 
-            month = st.selectbox(
-                "Month of visit",
-                [
-                    "Feb", "Mar", "May", "June","Jul",
-                    "Aug", "Sep", "Oct", "Nov", "Dec"
-                ],
-                index=1
+        visitor_type = visitor_mapping[visitor_type_label]
+
+    with visitor_col2:
+
+        weekend_label = st.selectbox(
+            "Was the visit on a weekend?",
+            ["No", "Yes"],
+            key="weekend_label"
+        )
+
+        weekend = weekend_label == "Yes"
+
+    with st.expander(
+        "⚙️ Advanced Session Details (optional)",
+        expanded=False
+    ):
+
+        st.caption(
+            "These technical categories are still used by the model. "
+            "If you do not know the values, you can leave the default "
+            "category codes selected. Defaults are assumptions, not "
+            "detected information about a real visitor."
+        )
+
+        advanced_col1, advanced_col2 = st.columns(2)
+
+        with advanced_col1:
+
+            operating_system = st.selectbox(
+                "Operating system category",
+                list(range(1, 9)),
+                index=0,
+                key="operating_system",
+                format_func=lambda x: (
+                    f"OS category {x} (Code {x})"
+                )
             )
 
-            visitor_type_label = st.selectbox(
-                "Visitor type",
-                [
-                    "Returning visitor",
-                    "New visitor",
-                    "Other"
-                ]
+            browser = st.selectbox(
+                "Browser category",
+                list(range(1, 14)),
+                index=0,
+                key="browser",
+                format_func=lambda x: (
+                    f"Browser category {x} (Code {x})"
+                )
             )
 
-            visitor_mapping = {
-                "Returning visitor": "Returning_Visitor",
-                "New visitor": "New_Visitor",
-                "Other": "Other"
-            }
+        with advanced_col2:
 
-            visitor_type = visitor_mapping[visitor_type_label]
-
-        with visitor_col2:
-
-            weekend_label = st.selectbox(
-                "Was the visit on a weekend?",
-                ["No", "Yes"]
+            region = st.selectbox(
+                "Visitor region",
+                list(range(1, 10)),
+                index=0,
+                key="region",
+                format_func=lambda x: (
+                    f"Region {x} (Code {x})"
+                )
             )
 
-            weekend = weekend_label == "Yes"
-
-
-        # Advanced features are retained in the model.
-        # Defaults are used if the user does not change them.
-
-        with st.expander(
-            "⚙️ Advanced Session Details (optional)",
-            expanded=False
-        ):
-
-            st.caption(
-                "These technical categories are still used by the model. "
-                "If you do not know the values, you can leave the default "
-                "category codes selected. Defaults are assumptions, not "
-                "detected information about a real visitor."
+            traffic_type = st.selectbox(
+                "Traffic source category",
+                list(range(1, 21)),
+                index=0,
+                key="traffic_type",
+                format_func=lambda x: (
+                    f"Traffic category {x} (Code {x})"
+                )
             )
-
-            advanced_col1, advanced_col2 = st.columns(2)
-
-            with advanced_col1:
-
-                operating_system = st.selectbox(
-                    "Operating system category",
-                    list(range(1, 9)),
-                    index=0,
-                    format_func=lambda x: (
-                        f"OS category {x} (Code {x})"
-                    )
-                )
-
-                browser = st.selectbox(
-                    "Browser category",
-                    list(range(1, 14)),
-                    index=0,
-                    format_func=lambda x: (
-                        f"Browser category {x} (Code {x})"
-                    )
-                )
-
-            with advanced_col2:
-
-                region = st.selectbox(
-                    "Visitor region",
-                    list(range(1, 10)),
-                    index=0,
-                    format_func=lambda x: (
-                        f"Region {x} (Code {x})"
-                    )
-                )
-
-                traffic_type = st.selectbox(
-                    "Traffic source category",
-                    list(range(1, 21)),
-                    index=0,
-                    format_func=lambda x: (
-                        f"Traffic category {x} (Code {x})"
-                    )
-                )
-
-
-    st.write("")
-
 
     # --------------------------------------------------
     # 6D. PREDICTION BUTTON
