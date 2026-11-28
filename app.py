@@ -216,75 +216,146 @@ div[data-testid="stSlider"] [data-testid="stThumbValue"] {
     font-size: 0.95rem !important;
 }
 
+        
+/* --------------------------------------------------
+   BUTTONS
+-------------------------------------------------- */
 
-    /* --------------------------------------------------
-       DEVELOPER SECTION
-    -------------------------------------------------- */
+/* Regular buttons and form submit button */
 
-    .developer-name {
-        color: #102a43;
-        font-size: 1.35rem;
-        font-weight: 850;
-        margin: 0;
-        letter-spacing: -0.02em;
+div.stButton > button,
+div[data-testid="stFormSubmitButton"] button {
+
+    background: linear-gradient(
+        100deg,
+        #087f82,
+        #13a89e
+    ) !important;
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    border: none !important;
+    border-radius: 12px !important;
+
+    min-height: 3.15rem;
+    font-size: 1rem !important;
+    font-weight: 800 !important;
+
+    letter-spacing: 0.01em;
+
+    box-shadow: 0 8px 18px rgba(19, 168, 158, 0.2);
+
+    transition: all 0.2s ease;
+}
+
+/* Keep button text and icons white */
+
+div.stButton > button *,
+div[data-testid="stFormSubmitButton"] button * {
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Hover state */
+
+div.stButton > button:hover,
+div[data-testid="stFormSubmitButton"] button:hover {
+
+    background: #087f82 !important;
+    color: #ffffff !important;
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 11px 22px rgba(19, 168, 158, 0.28);
+}
+
+/* Focus and active states */
+
+div.stButton > button:focus,
+div.stButton > button:active,
+div[data-testid="stFormSubmitButton"] button:focus,
+div[data-testid="stFormSubmitButton"] button:active {
+
+    background: #087f82 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    border: none !important;
+    outline: 2px solid #80d8cf !important;
+    outline-offset: 2px;
+}
+
+
+/* --------------------------------------------------
+   DEVELOPER SECTION
+-------------------------------------------------- */
+
+.developer-name {
+    color: #102a43;
+    font-size: 1.35rem;
+    font-weight: 850;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.developer-label {
+    color: #0d9488;
+    font-size: 0.9rem;
+    font-weight: 750;
+    margin: 0 0 0.3rem 0;
+}
+
+.muted-note {
+    color: #718394;
+    font-size: 0.83rem;
+    line-height: 1.5;
+}
+
+
+/* --------------------------------------------------
+   EXPANDERS AND FOOTER
+-------------------------------------------------- */
+
+[data-testid="stExpander"] {
+    border: 1px solid #dfe8ee;
+    border-radius: 12px;
+    background: #fbfdfe;
+}
+
+.footer-line {
+    color: #8292a0;
+    font-size: 0.78rem;
+    text-align: center;
+    padding-top: 0.7rem;
+}
+
+
+/* --------------------------------------------------
+   MOBILE ADJUSTMENTS
+-------------------------------------------------- */
+
+@media (max-width: 700px) {
+
+    .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
     }
 
-    .developer-label {
-        color: #0d9488;
-        font-size: 0.9rem;
-        font-weight: 750;
-        margin: 0 0 0.3rem 0;
+    .section-description {
+        margin-left: 0;
     }
 
-    .muted-note {
-        color: #718394;
-        font-size: 0.83rem;
-        line-height: 1.5;
+    .hero-title {
+        font-size: 2rem;
     }
 
+}
 
-    /* --------------------------------------------------
-       EXPANDERS AND FOOTER
-    -------------------------------------------------- */
-
-    [data-testid="stExpander"] {
-        border: 1px solid #dfe8ee;
-        border-radius: 12px;
-        background: #fbfdfe;
-    }
-
-    .footer-line {
-        color: #8292a0;
-        font-size: 0.78rem;
-        text-align: center;
-        padding-top: 0.7rem;
-    }
-
-
-    /* --------------------------------------------------
-       MOBILE ADJUSTMENTS
-    -------------------------------------------------- */
-
-    @media (max-width: 700px) {
-
-        .block-container {
-            padding-left: 1rem;
-            padding-right: 1rem;
-        }
-
-        .section-description {
-            margin-left: 0;
-        }
-
-        .hero-title {
-            font-size: 2rem;
-        }
-
-    }
-
-    </style>
-    """,
-    unsafe_allow_html=True
+</style>
+""",
+unsafe_allow_html=True
 )
 
 
